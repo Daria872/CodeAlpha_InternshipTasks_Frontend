@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incredible India Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-orange: #e67e22;
+            --bg-color: #fffaf5;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        /* --- HEADER STYLING --- */
+        header { padding: 50px 20px; }
+        
+        h1 { 
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; 
+            margin-bottom: 10px; 
+            letter-spacing: 1px;
+        }
+        
+        h1 span { color: var(--primary-orange); }
+        
+        .subtitle { 
+            color: #666; 
+            max-width: 600px; 
+            margin: 0 auto 30px; 
+            font-size: 1.1rem;
+        }
+
+        /* --- UPDATED CATEGORY NAV WITH ICONS --- */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .cat-item {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-orange); 
+            min-width: 100px;
+            font-weight: 500;
+            color: var(--primary-orange);
+            
+            /* Vertical alignment for icon and text */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+
+        .cat-item.active {
+            background: var(--primary-orange);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        /* Turn icons white when active if they are transparent PNGs */
+        .cat-item.active .nav-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        .cat-item:hover:not(.active) {
+            background: #fff4e6;
+        }
+
+        /* --- GALLERY GRID --- */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .image-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            display: block;
+        }
+
+        .image-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- UTILITY --- */
+        .hide { display: none !important; }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img { 
+            max-width: 85%; 
+            max-height: 80%; 
+            border: 5px solid white; 
+            border-radius: 5px; 
+        }
+        
+        .lb-controls { margin-top: 20px; display: flex; gap: 30px; }
+        .lb-btn {
+            background: var(--primary-orange);
+            color: white; border: none; padding: 10px 25px;
+            border-radius: 5px; cursor: pointer; font-weight: bold;
+        }
+
+        .close-lb { 
+            position: absolute; top: 20px; right: 30px; 
+            color: white; font-size: 40px; cursor: pointer; 
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) { .gallery-container { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 768px) { .gallery-container { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .gallery-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Incredible <span>India</span></h1>
+        <p class="subtitle">Discover the timeless beauty of India through our curated collection of monuments, festivals, and sacred temples.</p>
+        
+        <div class="category-nav">
+            <div class="cat-item active" onclick="filterImages('all', this)">
+                <img src="icon.jpg" alt="" class="nav-icon">
+                <span>All</span>
+            </div>
+            <div class="cat-item" onclick="filterImages('monuments', this)">
+                <img src="icon1.jpg" alt="" class="nav-icon">
+                <span>Monuments</span>
+            </div>
+            <div class="cat-item" onclick="filterImages('festivals', this)">
+                <img src="icon2.jpg" alt="" class="nav-icon">
+                <span>Festivals</span>
+            </div>
+            <div class="cat-item" onclick="filterImages('arts', this)">
+                <img src="icon3.jpg" alt="" class="nav-icon">
+                <span>Arts</span>
+            </div>
+            <div class="cat-item" onclick="filterImages('temples', this)">
+                <img src="icon4.jpg" alt="" class="nav-icon">
+                <span>Temples</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="gallery-container" id="gallery">
+        <div class="image-card monuments"><img src="monument1.jpg" onclick="showLightbox(0)"></div>
+        <div class="image-card monuments"><img src="monument2.jpg" onclick="showLightbox(1)"></div>
+        <div class="image-card monuments"><img src="monument3.jpg" onclick="showLightbox(2)"></div>
+        <div class="image-card monuments"><img src="monument4.jpg" onclick="showLightbox(3)"></div>
+        <div class="image-card monuments"><img src="monument5.jpg" onclick="showLightbox(4)"></div>
+
+        <div class="image-card festivals"><img src="festival1.jpg" onclick="showLightbox(5)"></div>
+        <div class="image-card festivals"><img src="festival2.jpg" onclick="showLightbox(6)"></div>
+        <div class="image-card festivals"><img src="festival3.jpg" onclick="showLightbox(7)"></div>
+        <div class="image-card festivals"><img src="festival4.jpg" onclick="showLightbox(8)"></div>
+        <div class="image-card festivals"><img src="festival5.jpg" onclick="showLightbox(9)"></div>
+
+        <div class="image-card temples"><img src="temple1.jpg" onclick="showLightbox(10)"></div>
+        <div class="image-card temples"><img src="temple2.jpg" onclick="showLightbox(11)"></div>
+        <div class="image-card temples"><img src="temple4.jpg" onclick="showLightbox(12)"></div>
+
+        <div class="image-card arts"><img src="art5.jpg" onclick="showLightbox(13)"></div>
+        <div class="image-card arts"><img src="art2.jpg" onclick="showLightbox(14)"></div>
+        <div class="image-card arts"><img src="art3.jpg" onclick="showLightbox(15)"></div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <span class="close-lb" onclick="closeLightbox()">&times;</span>
+        <img id="lb-img" src="">
+        <div class="lb-controls">
+            <button class="lb-btn" onclick="moveSlide(-1)">Prev</button>
+            <button class="lb-btn" onclick="moveSlide(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        let currentIdx = 0;
+        const allImgs = document.querySelectorAll('.image-card img');
+
+        function filterImages(cat, element) {
+            document.querySelectorAll('.cat-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+
+            const cards = document.querySelectorAll('.image-card');
+            cards.forEach(card => {
+                if (cat === 'all' || card.classList.contains(cat)) {
+                    card.classList.remove('hide');
+                } else {
+                    card.classList.add('hide');
+                }
+            });
+        }
+
+        function showLightbox(index) {
+            currentIdx = index;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lb-img').src = allImgs[currentIdx].src;
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        function moveSlide(step) {
+            currentIdx += step;
+            if (currentIdx >= allImgs.length) currentIdx = 0;
+            if (currentIdx < 0) currentIdx = allImgs.length - 1;
+            document.getElementById('lb-img').src = allImgs[currentIdx].src;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeLightbox();
+        });
+    </script>
+</body>
+</html>

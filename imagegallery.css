@@ -1,0 +1,127 @@
+/* 1. Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+body {
+    background-color: #F5F5DC; /* Parchment/Antique Paper color */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 2. Header / Banner Section */
+.header-container {
+    width: 100%;
+    background-color: #5D2E17; /* Deep brown background */
+    border-bottom: 5px solid #D4AF37; /* Gold accent border */
+}
+
+.header-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* 3. Icon Filter Navigation */
+.filter-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px; /* Space between icon groups */
+    padding: 30px 10px;
+    flex-wrap: wrap; /* Allows icons to wrap on small screens */
+}
+
+.icon-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.icon {
+    width: 70px;  /* Professional navigation size */
+    height: 70px;
+    border-radius: 50%; /* Perfect circle */
+    border: 3px solid #D4AF37; /* Gold border */
+    object-fit: cover; /* Prevents image distortion */
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover Effects */
+.icon-group:hover .icon {
+    transform: scale(1.1);
+    border-color: #FF9933; /* Saffron color on hover */
+}
+
+.icon-group span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #5D2E17;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 4. Gallery Layout */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    border: 8px solid #fff; /* White photo frame look */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+/* 5. The "STANDOUT" Badge Style */
+.standout-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(255, 69, 0, 0.9); /* Fire orange */
+    color: white;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+    z-index: 10;
+}
+
+/* 6. Responsive Design (For Mobile Phones) */
+@media (max-width: 600px) {
+    .filter-section {
+        gap: 15px;
+    }
+
+    .icon {
+        width: 60px; /* Even smaller for mobile */
+        height: 60px;
+    }
+
+    .icon-group span {
+        font-size: 0.7rem;
+    }
+}
